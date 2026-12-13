@@ -98,8 +98,9 @@ button:disabled{opacity:.5;cursor:wait}
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
-const sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0='کلید_قابل_انتشار_خودت_را_اینجا_بگذار';
+const SUPABASE_KEY='sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0';
+
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 
