@@ -23,7 +23,7 @@ button:disabled{opacity:.5}
 .secondary{background:#e8eef4;color:#20364a}
 .danger{background:#b42318}
 .hidden{display:none!important}
-.status{background:#f0f4f7;padding:12px;border-radius:9px;font-size:13px;line-height:2;margin-top:12px;white-space:pre-wrap}
+.status{background:#f0f4f7;padding:12px;border-radius:9px;font-size:13px;line-height:2;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .post{border:1px solid #e5eaf0;border-radius:12px;padding:15px;margin:12px 0}
 .post h4{margin:0 0 8px}
 .post p{font-size:13px;color:#64748b}
@@ -106,8 +106,23 @@ function show(id,text){
 
 async function isAdmin(user){
   const {data,error}=await db.from('admin_users')
-    .select('user_id').eq('user_id',user.id).maybeSingle();
-  return !error && !!data;
+    .select('user_id')
+    .eq('user_id',user.id)
+    .maybeSingle();
+
+  if(error){
+    show('loginMsg','خطای بررسی دسترسی: '+error.message+
+      '\nشناسه حساب واردشده: '+user.id);
+    return false;
+  }
+
+  if(!data){
+    show('loginMsg','برای این حساب دسترسی مدیریت پیدا نشد.'+
+      '\nشناسه حساب واردشده: '+user.id);
+    return false;
+  }
+
+  return true;
 }
 
 async function openPanel(){
@@ -119,29 +134,40 @@ async function openPanel(){
 $('loginBtn').onclick=async()=>{
   const email=$('email').value.trim();
   const password=$('password').value;
-  if(!email||!password){show('loginMsg','ایمیل و رمز عبور را وارد کنید.');return}
+
+  if(!email||!password){
+    show('loginMsg','ایمیل و رمز عبور را وارد کنید.');
+    return;
+  }
 
   $('loginBtn').disabled=true;
   $('loginBtn').textContent='در حال ورود...';
 
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){
-    show('loginMsg','ورود ناموفق بود. اطلاعات حساب را بررسی کنید.');
-  }else if(!await isAdmin(data.user)){
-    await db.auth.signOut();
-    show('loginMsg','این حساب دسترسی مدیریت ندارد.');
-  }else{
-    await openPanel();
-  }
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
 
-  $('loginBtn').disabled=false;
-  $('loginBtn').textContent='ورود به پنل مدیریت';
+    if(error){
+      show('loginMsg','خطای ورود: '+error.message);
+    }else if(!await isAdmin(data.user)){
+      await db.auth.signOut();
+    }else{
+      await openPanel();
+    }
+  }catch(error){
+    show('loginMsg','خطا: '+error.message);
+  }finally{
+    $('loginBtn').disabled=false;
+    $('loginBtn').textContent='ورود به پنل مدیریت';
+  }
 };
 
 async function upload(file,kind,oldUrl){
   if(!file)return oldUrl||null;
+
   const limit=kind==='video'?100:10;
-  if(file.size>limit*1024*1024)throw new Error('حجم فایل بیش از حد مجاز است.');
+  if(file.size>limit*1024*1024){
+    throw new Error('حجم فایل بیش از حد مجاز است.');
+  }
 
   const name=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
   const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+name;
@@ -169,17 +195,24 @@ $('cancelBtn').onclick=resetForm;
 
 $('saveBtn').onclick=async()=>{
   const title=$('title').value.trim();
-  if(!title){show('formMsg','عنوان خبر را وارد کنید.');return}
 
+  if(!title){
+    show('formMsg','عنوان خبر را وارد کنید.');
+    return;
+  }
+
+  const currentEditingId=editingId;
   $('saveBtn').disabled=true;
   $('saveBtn').textContent='در حال ذخیره...';
 
   try{
     let oldImage=null,oldVideo=null;
 
-    if(editingId){
+    if(currentEditingId){
       const {data,error}=await db.from('news')
-        .select('image_url,video_url').eq('id',editingId).single();
+        .select('image_url,video_url')
+        .eq('id',currentEditingId).single();
+
       if(error)throw error;
       oldImage=data.image_url;
       oldVideo=data.video_url;
@@ -198,16 +231,19 @@ $('saveBtn').onclick=async()=>{
     };
 
     let result;
-    if(editingId){
-      result=await db.from('news').update(post).eq('id',editingId);
+
+    if(currentEditingId){
+      result=await db.from('news').update(post).eq('id',currentEditingId);
     }else{
       result=await db.from('news').insert(post);
     }
+
     if(result.error)throw result.error;
 
-    show('formMsg',editingId?'خبر ویرایش شد.':'خبر با موفقیت منتشر شد.');
     resetForm();
+    show('formMsg',currentEditingId?'خبر ویرایش شد.':'خبر با موفقیت منتشر شد.');
     await loadNews();
+
   }catch(error){
     show('formMsg','خطا: '+error.message);
   }finally{
@@ -218,13 +254,21 @@ $('saveBtn').onclick=async()=>{
 
 async function loadNews(){
   $('newsItems').textContent='در حال دریافت اخبار...';
+
   const {data,error}=await db.from('news').select('*')
     .order('created_at',{ascending:false});
 
-  if(error){$('newsItems').textContent='خطا: '+error.message;return}
+  if(error){
+    $('newsItems').textContent='خطا: '+error.message;
+    return;
+  }
+
   $('newsItems').innerHTML='';
 
-  if(!data.length){$('newsItems').textContent='هنوز خبری ثبت نشده است.';return}
+  if(!data.length){
+    $('newsItems').textContent='هنوز خبری ثبت نشده است.';
+    return;
+  }
 
   data.forEach(n=>{
     const box=document.createElement('div');
@@ -242,6 +286,7 @@ async function loadNews(){
     const edit=document.createElement('button');
     edit.className='secondary';
     edit.textContent='ویرایش';
+
     edit.onclick=()=>{
       editingId=n.id;
       $('title').value=n.title||'';
@@ -258,12 +303,19 @@ async function loadNews(){
     const del=document.createElement('button');
     del.className='danger';
     del.textContent='حذف';
+
     del.onclick=async()=>{
       if(!confirm('این خبر حذف شود؟'))return;
+
       del.disabled=true;
       const {error}=await db.from('news').delete().eq('id',n.id);
-      if(error){alert('خطا: '+error.message);del.disabled=false}
-      else await loadNews();
+
+      if(error){
+        alert('خطا: '+error.message);
+        del.disabled=false;
+      }else{
+        await loadNews();
+      }
     };
 
     actions.append(edit,del);
@@ -273,15 +325,26 @@ async function loadNews(){
 }
 
 $('refreshBtn').onclick=loadNews;
+
 $('logoutBtn').onclick=async()=>{
   await db.auth.signOut();
   location.reload();
 };
 
-const {data:session}=await db.auth.getSession();
-if(session.session){
-  if(await isAdmin(session.session.user))await openPanel();
-  else await db.auth.signOut();
+try{
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  if(data.session){
+    if(await isAdmin(data.session.user)){
+      await openPanel();
+    }else{
+      await db.auth.signOut();
+    }
+  }
+}catch(error){
+  show('loginMsg','خطای بررسی نشست: '+error.message);
 }
 </script>
 </body>
