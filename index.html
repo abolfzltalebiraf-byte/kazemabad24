@@ -11,34 +11,19 @@
 
 <style>
 :root{
---navy:#101d32;
---navy2:#192d49;
---gold:#d5ad63;
---bg:#f4f6fa;
---white:#fff;
---muted:#8490a2;
---text:#202b3d;
+--navy:#101d32;--navy2:#192d49;--gold:#d5ad63;
+--bg:#f4f6fa;--white:#fff;--muted:#8490a2;--text:#202b3d;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;
-font-family:'Vazirmatn',Tahoma,sans-serif;
-background:var(--bg);
-color:var(--text);
-line-height:1.9;
-}
+body{margin:0;font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
 a{text-decoration:none;color:inherit}
 .container{width:min(1150px,92%);margin:auto}
 .topline{background:#0b1525;color:#cbd2dd;font-size:12px;padding:8px 0}
 .topline .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brandbar{background:var(--navy);color:white;padding:23px 0;border-bottom:1px solid #ffffff16}
 .brand{display:flex;align-items:center;gap:15px}
-.logo{
-width:62px;height:62px;border:2px solid var(--gold);
-border-radius:17px;display:grid;place-items:center;
-font-size:22px;font-weight:900;color:var(--gold)
-}
+.logo{width:62px;height:62px;border:2px solid var(--gold);border-radius:17px;display:grid;place-items:center;font-size:22px;font-weight:900;color:var(--gold)}
 .brand h1{font-size:25px;margin:0;font-weight:900}
 .brand p{font-size:12px;color:#b8c5d6;margin:2px 0}
 .brandbar .container{display:flex;justify-content:space-between;align-items:center;gap:15px}
@@ -51,54 +36,27 @@ nav{background:var(--navy2);color:white;position:sticky;top:0;z-index:10}
 .ticker .container{display:flex;align-items:center;gap:15px;padding:10px 0}
 .ticker strong{background:#a52c35;color:white;padding:4px 12px;border-radius:5px;font-size:12px;white-space:nowrap}
 .ticker span{font-size:13px;color:#596579}
-.hero{
-margin-top:27px;
-background:linear-gradient(115deg,#101d32,#233e60 75%,#405c78);
-border-radius:22px;overflow:hidden;color:white;position:relative
-}
-.hero:after{
-content:"24";position:absolute;left:25px;top:-60px;
-font-size:240px;font-weight:900;color:#ffffff08
-}
+.hero{margin-top:27px;background:linear-gradient(115deg,#101d32,#233e60 75%,#405c78);border-radius:22px;overflow:hidden;color:white;position:relative}
+.hero:after{content:"24";position:absolute;left:25px;top:-60px;font-size:240px;font-weight:900;color:#ffffff08}
 .hero-content{position:relative;z-index:1;padding:55px 45px;max-width:680px}
 .eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px}
 .hero h2{font-size:35px;line-height:1.7;margin:12px 0}
 .hero p{color:#d0d9e5;font-size:14px;max-width:500px}
-.goldbtn{
-display:inline-block;background:var(--gold);color:#172235;
-padding:10px 22px;border-radius:8px;font-size:13px;font-weight:800;margin-top:12px
-}
+.goldbtn{display:inline-block;background:var(--gold);color:#172235;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:800;margin-top:12px}
 .section{padding:35px 0 5px}
-.section-head{
-display:flex;justify-content:space-between;align-items:center;
-margin-bottom:18px;gap:10px
-}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
 .section-head h2{font-size:20px;margin:0;color:var(--navy)}
 .section-head span{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{
-background:white;border:1px solid #e9edf3;border-radius:15px;
-overflow:hidden;transition:.25s
-}
+.card{background:white;border:1px solid #e9edf3;border-radius:15px;overflow:hidden;transition:.25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #15243b12}
-.card-art{
-height:145px;display:grid;place-items:center;
-background:linear-gradient(135deg,#e4eaf2,#cbd8e7);
-color:#233e60;font-size:45px
-}
+.card-art{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e4eaf2,#cbd8e7);color:#233e60;font-size:45px}
 .card-body{padding:17px}
 .category{font-size:11px;color:#a27c38;font-weight:800}
 .card h3{font-size:16px;margin:7px 0;color:var(--navy);line-height:1.8}
 .card p{font-size:12px;color:#7a8494;margin:0}
-.feature{
-display:grid;grid-template-columns:1.2fr 1fr;gap:20px;
-background:white;padding:22px;border:1px solid #e9edf3;border-radius:17px
-}
-.feature-main{
-background:linear-gradient(140deg,#172b47,#385a7e);
-color:white;border-radius:13px;padding:27px;
-display:flex;flex-direction:column;justify-content:end;min-height:220px
-}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;background:white;padding:22px;border:1px solid #e9edf3;border-radius:17px}
+.feature-main{background:linear-gradient(140deg,#172b47,#385a7e);color:white;border-radius:13px;padding:27px;display:flex;flex-direction:column;justify-content:end;min-height:220px}
 .feature-main h3{font-size:23px;margin:10px 0}
 .feature-main p{font-size:12px;color:#d4dfeb}
 .feature-side{display:grid;gap:12px}
@@ -107,18 +65,11 @@ display:flex;flex-direction:column;justify-content:end;min-height:220px
 .side-item strong{display:block;color:var(--navy);font-size:14px}
 .side-item span{font-size:11px;color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tile{
-background:white;border:1px solid #e9edf3;
-border-radius:14px;padding:22px 12px;text-align:center
-}
+.tile{background:white;border:1px solid #e9edf3;border-radius:14px;padding:22px 12px;text-align:center}
 .tile .symbol{font-size:29px;color:#b18a4d}
 .tile h3{font-size:14px;color:var(--navy);margin:7px 0}
 .tile p{font-size:11px;color:var(--muted);margin:0}
-.contact{
-background:var(--navy);color:white;border-radius:18px;
-padding:30px;margin:35px 0;display:flex;
-align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap
-}
+.contact{background:var(--navy);color:white;border-radius:18px;padding:30px;margin:35px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .contact h2{margin:0;font-size:21px}
 .contact p{color:#bfcbd9;font-size:12px;margin:5px 0}
 .social{display:flex;gap:8px;flex-wrap:wrap}
@@ -129,380 +80,221 @@ footer{background:#0b1525;color:white;padding:30px 0 15px}
 footer h3{color:var(--gold)}
 footer p,footer a{color:#b9c3d1;font-size:12px}
 .copy{text-align:center;border-top:1px solid #ffffff19;margin-top:25px;padding-top:15px;font-size:11px;color:#8896a8}
-
-/* اخبار زنده */
-.live-news-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:17px;
-}
-.live-news-card{
-background:white;border:1px solid #e9edf3;
-border-radius:15px;overflow:hidden;transition:.2s;
-}
+.live-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.live-news-card{background:white;border:1px solid #e9edf3;border-radius:15px;overflow:hidden;transition:.2s}
 .live-news-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #15243b12}
-.live-news-card img{
-width:100%;height:190px;object-fit:cover;display:block;
-}
+.live-news-card img{width:100%;height:190px;object-fit:cover;display:block}
 .live-news-body{padding:17px}
 .live-news-body h3{font-size:16px;color:var(--navy);margin:7px 0;line-height:1.8}
 .live-news-body .news-content{font-size:13px;color:#64748b;white-space:pre-wrap;overflow-wrap:anywhere}
 .live-news-date{font-size:11px;color:#929bab;margin-top:12px}
-.news-video-link{
-display:inline-block;margin-top:12px;color:#245b89;
-font-size:12px;font-weight:700
-}
-.news-status{
-background:white;border:1px solid #e9edf3;
-border-radius:12px;padding:20px;color:#64748b;
-font-size:13px;grid-column:1/-1;text-align:center
-}
+.news-video-link{display:inline-block;margin-top:12px;color:#245b89;font-size:12px;font-weight:700}
+.news-status{background:white;border:1px solid #e9edf3;border-radius:12px;padding:20px;color:#64748b;font-size:13px;grid-column:1/-1;text-align:center}
 @media(max-width:700px){
-.brand h1{font-size:21px}
-.brand-label{display:none}
-.hero-content{padding:35px 23px}
-.hero h2{font-size:26px}
-.grid{grid-template-columns:1fr 1fr}
-.feature{grid-template-columns:1fr}
-.tiles{grid-template-columns:1fr 1fr}
-.footergrid{grid-template-columns:1fr}
+.brand h1{font-size:21px}.brand-label{display:none}
+.hero-content{padding:35px 23px}.hero h2{font-size:26px}
+.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}
+.tiles{grid-template-columns:1fr 1fr}.footergrid{grid-template-columns:1fr}
 .live-news-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:420px){
-.grid,.live-news-grid{grid-template-columns:1fr}
-.card-art{height:125px}
-}
+@media(max-width:420px){.grid,.live-news-grid{grid-template-columns:1fr}.card-art{height:125px}}
 </style>
 </head>
-
 <body>
 
-<div class="topline">
-<div class="container">
+<div class="topline"><div class="container">
 <span>پایگاه خبری کاظم‌آباد۲۴ | رفسنجان</span>
 <span>رسانه‌ای برای مردم، در کنار مردم</span>
-</div>
-</div>
+</div></div>
 
-<header class="brandbar">
-<div class="container">
+<header class="brandbar"><div class="container">
 <div class="brand">
 <div class="logo">۲۴</div>
-<div>
-<h1>کاظم‌آباد۲۴</h1>
-<p>پایگاه خبری، فرهنگی و اجتماعی کاظم‌آباد</p>
-</div>
+<div><h1>کاظم‌آباد۲۴</h1><p>پایگاه خبری، فرهنگی و اجتماعی کاظم‌آباد</p></div>
 </div>
 <div class="brand-label">رسانه مستقل محلی</div>
-</div>
-</header>
+</div></header>
 
-<nav>
-<div class="container navinner">
-<a href="#home">صفحه اصلی</a>
-<a href="#news">آخرین اخبار</a>
-<a href="#village">اخبار روستا</a>
-<a href="#mosque">مسجد</a>
-<a href="#religion">هیئت‌ها</a>
-<a href="#culture">فرهنگی و اجتماعی</a>
+<nav><div class="container navinner">
+<a href="#home">صفحه اصلی</a><a href="#news">آخرین اخبار</a>
+<a href="#village">اخبار روستا</a><a href="#mosque">مسجد</a>
+<a href="#religion">هیئت‌ها</a><a href="#culture">فرهنگی و اجتماعی</a>
 <a href="#contact">ارتباط با ما</a>
-</div>
-</nav>
+</div></nav>
 
-<div class="ticker">
-<div class="container">
+<div class="ticker"><div class="container">
 <strong>کاظم‌آباد۲۴</strong>
 <span>صدای مردم کاظم‌آباد؛ انعکاس رویدادها، فعالیت‌ها و مطالبات مردمی</span>
-</div>
-</div>
+</div></div>
 
 <main class="container" id="home">
-
-<section class="hero">
-<div class="hero-content">
+<section class="hero"><div class="hero-content">
 <div class="eyebrow">KAZEMABAD 24 • LOCAL MEDIA</div>
 <h2>روایت کاظم‌آباد؛<br>از مردم، برای مردم</h2>
 <p>مرجع اطلاع‌رسانی اخبار، رویدادها، فعالیت‌های فرهنگی و مذهبی و پیگیری مطالبات مردمی روستای کاظم‌آباد رفسنجان.</p>
 <a class="goldbtn" href="#news">ورود به بخش خبرها ←</a>
-</div>
-</section>
+</div></section>
 
 <section class="section" id="news">
-<div class="section-head">
-<h2>خبرها و گزارش‌ها</h2>
-<span>تازه‌ترین مطالب پایگاه خبری</span>
-</div>
-
+<div class="section-head"><h2>خبرها و گزارش‌ها</h2><span>تازه‌ترین مطالب پایگاه خبری</span></div>
 <div class="feature">
-<div class="feature-main">
-<div class="eyebrow">KAZEMABAD 24</div>
-<h3>اخبار و رویدادهای کاظم‌آباد</h3>
-<p>پیگیر اتفاقات، فعالیت‌ها و مسائل روز روستا باشید.</p>
-</div>
+<div class="feature-main"><div class="eyebrow">KAZEMABAD 24</div><h3>اخبار و رویدادهای کاظم‌آباد</h3><p>پیگیر اتفاقات، فعالیت‌ها و مسائل روز روستا باشید.</p></div>
 <div class="feature-side">
-<div class="side-item">
-<strong>اخبار عمرانی و خدماتی روستا</strong>
-<span>پیگیری اقدامات و پروژه‌های محلی</span>
-</div>
-<div class="side-item">
-<strong>مطالبات و پیام‌های مردمی</strong>
-<span>انعکاس صدای شهروندان</span>
-</div>
-<div class="side-item">
-<strong>گزارش‌ها و مصاحبه‌ها</strong>
-<span>روایت چهره‌ها و فعالان محلی</span>
-</div>
-</div>
-</div>
-
-<div class="section-head" style="margin-top:32px">
-<h2>آخرین اخبار منتشرشده</h2>
-<span>اخبار زنده کاظم‌آباد۲۴</span>
-</div>
-
-<div id="liveNews" class="live-news-grid">
-<div class="news-status">در حال دریافت آخرین اخبار...</div>
-</div>
+<div class="side-item"><strong>اخبار عمرانی و خدماتی روستا</strong><span>پیگیری اقدامات و پروژه‌های محلی</span></div>
+<div class="side-item"><strong>مطالبات و پیام‌های مردمی</strong><span>انعکاس صدای شهروندان</span></div>
+<div class="side-item"><strong>گزارش‌ها و مصاحبه‌ها</strong><span>روایت چهره‌ها و فعالان محلی</span></div>
+</div></div>
+<div class="section-head" style="margin-top:32px"><h2>آخرین اخبار منتشرشده</h2><span>اخبار زنده کاظم‌آباد۲۴</span></div>
+<div id="liveNews" class="live-news-grid"><div class="news-status">در حال دریافت آخرین اخبار...</div></div>
 </section>
 
 <section class="section" id="village">
-<div class="section-head">
-<h2>اخبار کاظم‌آباد</h2>
-<span>روستا و امور اجتماعی</span>
-</div>
+<div class="section-head"><h2>اخبار کاظم‌آباد</h2><span>روستا و امور اجتماعی</span></div>
 <div class="grid">
-<article class="card">
-<div class="card-art">⌂</div>
-<div class="card-body">
-<span class="category">عمران و آبادانی</span>
-<h3>اخبار پروژه‌ها و فعالیت‌های عمرانی</h3>
-<p>پوشش اقدامات و خدمات روستایی.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">◉</div>
-<div class="card-body">
-<span class="category">مطالبات مردمی</span>
-<h3>صدای مردم و مسائل روستا</h3>
-<p>بازتاب مشکلات و درخواست‌های شهروندان.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">▣</div>
-<div class="card-body">
-<span class="category">گزارش خبری</span>
-<h3>تصاویر و گزارش‌های میدانی</h3>
-<p>روایت تصویری از رویدادهای محلی.</p>
-</div>
-</article>
-</div>
-</section>
+<article class="card"><div class="card-art">⌂</div><div class="card-body"><span class="category">عمران و آبادانی</span><h3>اخبار پروژه‌ها و فعالیت‌های عمرانی</h3><p>پوشش اقدامات و خدمات روستایی.</p></div></article>
+<article class="card"><div class="card-art">◉</div><div class="card-body"><span class="category">مطالبات مردمی</span><h3>صدای مردم و مسائل روستا</h3><p>بازتاب مشکلات و درخواست‌های شهروندان.</p></div></article>
+<article class="card"><div class="card-art">▣</div><div class="card-body"><span class="category">گزارش خبری</span><h3>تصاویر و گزارش‌های میدانی</h3><p>روایت تصویری از رویدادهای محلی.</p></div></article>
+</div></section>
 
 <section class="section" id="mosque">
-<div class="section-head">
-<h2>مسجد و فعالیت‌های مذهبی</h2>
-<span>پایگاه فرهنگی و معنوی</span>
-</div>
+<div class="section-head"><h2>مسجد و فعالیت‌های مذهبی</h2><span>پایگاه فرهنگی و معنوی</span></div>
 <div class="grid">
-<article class="card">
-<div class="card-art">☪</div>
-<div class="card-body">
-<span class="category">مسجد امام حسن مجتبی (ع)</span>
-<h3>اخبار و برنامه‌های مسجد</h3>
-<p>اطلاع‌رسانی مراسم، جلسات و فعالیت‌های مسجد.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">۞</div>
-<div class="card-body">
-<span class="category">قرآن و معارف</span>
-<h3>محافل قرآنی و جلسات مذهبی</h3>
-<p>انعکاس برنامه‌های دینی و قرآنی.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">✦</div>
-<div class="card-body">
-<span class="category">مناسبت‌ها</span>
-<h3>مراسم و مناسبت‌های مذهبی</h3>
-<p>اخبار مراسم و مناسبت‌های ملی و مذهبی.</p>
-</div>
-</article>
-</div>
-</section>
+<article class="card"><div class="card-art">☪</div><div class="card-body"><span class="category">مسجد امام حسن مجتبی (ع)</span><h3>اخبار و برنامه‌های مسجد</h3><p>اطلاع‌رسانی مراسم، جلسات و فعالیت‌های مسجد.</p></div></article>
+<article class="card"><div class="card-art">۞</div><div class="card-body"><span class="category">قرآن و معارف</span><h3>محافل قرآنی و جلسات مذهبی</h3><p>انعکاس برنامه‌های دینی و قرآنی.</p></div></article>
+<article class="card"><div class="card-art">✦</div><div class="card-body"><span class="category">مناسبت‌ها</span><h3>مراسم و مناسبت‌های مذهبی</h3><p>اخبار مراسم و مناسبت‌های ملی و مذهبی.</p></div></article>
+</div></section>
 
 <section class="section" id="religion">
-<div class="section-head">
-<h2>هیئت‌ها و مجموعه‌های مذهبی</h2>
-<span>فرهنگ اهل‌بیت (ع)</span>
-</div>
+<div class="section-head"><h2>هیئت‌ها و مجموعه‌های مذهبی</h2><span>فرهنگ اهل‌بیت (ع)</span></div>
 <div class="tiles">
-<div class="tile">
-<div class="symbol">✦</div>
-<h3>هیئت زوارالزهرا (س)</h3>
-<p>مراسم و برنامه‌های مذهبی</p>
-</div>
-<div class="tile">
-<div class="symbol">✧</div>
-<h3>هیئت حضرت علی‌اکبر (ع)</h3>
-<p>برنامه‌های هیئت</p>
-</div>
-<div class="tile">
-<div class="symbol">۞</div>
-<h3>ستاد شهدای کاظم‌آباد</h3>
-<p>فرهنگ ایثار و شهادت</p>
-</div>
-<div class="tile">
-<div class="symbol">❖</div>
-<h3>موکب حضرت ام‌البنین (س)</h3>
-<p>فعالیت‌های خدمت‌رسانی</p>
-</div>
-</div>
-</section>
+<div class="tile"><div class="symbol">✦</div><h3>هیئت زوارالزهرا (س)</h3><p>مراسم و برنامه‌های مذهبی</p></div>
+<div class="tile"><div class="symbol">✧</div><h3>هیئت حضرت علی‌اکبر (ع)</h3><p>برنامه‌های هیئت</p></div>
+<div class="tile"><div class="symbol">۞</div><h3>ستاد شهدای کاظم‌آباد</h3><p>فرهنگ ایثار و شهادت</p></div>
+<div class="tile"><div class="symbol">❖</div><h3>موکب حضرت ام‌البنین (س)</h3><p>فعالیت‌های خدمت‌رسانی</p></div>
+</div></section>
 
 <section class="section" id="culture">
-<div class="section-head">
-<h2>فرهنگی، هنری و اجتماعی</h2>
-<span>فعالیت‌ها و استعدادهای محلی</span>
-</div>
+<div class="section-head"><h2>فرهنگی، هنری و اجتماعی</h2><span>فعالیت‌ها و استعدادهای محلی</span></div>
 <div class="grid">
-<article class="card">
-<div class="card-art">▣</div>
-<div class="card-body">
-<span class="category">رسانه تصویری</span>
-<h3>مصاحبه و مستندهای محلی</h3>
-<p>معرفی چهره‌ها و فعالان فرهنگی و هنری.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">♫</div>
-<div class="card-body">
-<span class="category">فرهنگ و هنر</span>
-<h3>رویدادها و فعالیت‌های فرهنگی</h3>
-<p>پوشش برنامه‌های فرهنگی و هنری.</p>
-</div>
-</article>
-<article class="card">
-<div class="card-art">♥</div>
-<div class="card-body">
-<span class="category">جامعه محلی</span>
-<h3>اخبار و مشارکت اجتماعی</h3>
-<p>معرفی فعالیت‌های مردمی و داوطلبانه.</p>
-</div>
-</article>
-</div>
-</section>
+<article class="card"><div class="card-art">▣</div><div class="card-body"><span class="category">رسانه تصویری</span><h3>مصاحبه و مستندهای محلی</h3><p>معرفی چهره‌ها و فعالان فرهنگی و هنری.</p></div></article>
+<article class="card"><div class="card-art">♫</div><div class="card-body"><span class="category">فرهنگ و هنر</span><h3>رویدادها و فعالیت‌های فرهنگی</h3><p>پوشش برنامه‌های فرهنگی و هنری.</p></div></article>
+<article class="card"><div class="card-art">♥</div><div class="card-body"><span class="category">جامعه محلی</span><h3>اخبار و مشارکت اجتماعی</h3><p>معرفی فعالیت‌های مردمی و داوطلبانه.</p></div></article>
+</div></section>
 
 <section class="contact" id="contact">
-<div>
-<h2>با کاظم‌آباد۲۴ همراه باشید</h2>
+<div><h2>با کاظم‌آباد۲۴ همراه باشید</h2>
 <p>برای ارسال خبر، گزارش، تصویر و مطالبات مردمی با ما در ارتباط باشید.</p>
-<strong>مدیریت رسانه: ابوالفضل طالبی</strong>
-</div>
+<strong>مدیریت رسانه: ابوالفضل طالبی</strong></div>
 <div class="social">
 <a href="https://www.instagram.com/kazemabad24" target="_blank" rel="noopener">اینستاگرام</a>
 <a href="https://x.com/kazemabad24" target="_blank" rel="noopener">ایکس</a>
 <a href="https://rubika.ir/Kazemabad24" target="_blank" rel="noopener">روبیکا</a>
-</div>
-</section>
-
+</div></section>
 </main>
 
-<footer>
-<div class="container">
+<footer><div class="container">
 <div class="footergrid">
-<div>
-<h3>کاظم‌آباد۲۴</h3>
-<p>پایگاه خبری، فرهنگی و اجتماعی کاظم‌آباد رفسنجان؛ همراه مردم در انعکاس اخبار، رویدادها و مطالبات محلی.</p>
-</div>
-<div>
-<h3>درباره رسانه</h3>
-<a href="#news">اخبار و گزارش‌ها</a><br>
-<a href="#mosque">مسجد و فعالیت‌های مذهبی</a><br>
-<a href="#contact">ارتباط با ما</a>
-</div>
+<div><h3>کاظم‌آباد۲۴</h3><p>پایگاه خبری، فرهنگی و اجتماعی کاظم‌آباد رفسنجان؛ همراه مردم در انعکاس اخبار، رویدادها و مطالبات محلی.</p></div>
+<div><h3>درباره رسانه</h3><a href="#news">اخبار و گزارش‌ها</a><br><a href="#mosque">مسجد و فعالیت‌های مذهبی</a><br><a href="#contact">ارتباط با ما</a></div>
 </div>
 <div class="copy">© کاظم‌آباد۲۴ | تمامی حقوق محفوظ است.</div>
-</div>
-</footer>
+</div></footer>
 
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const db=createClient(
-'https://miolixkgvbuctigfzxhz.supabase.co',
-'sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0'
+  'https://miolixkgvbuctigfzxhz.supabase.co',
+  'sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0'
 );
 
 const area=document.getElementById('liveNews');
 
+/* تبدیل آدرس قدیمی باکت به نام باکت واقعی */
+function fixImageUrl(url){
+  if(!url)return '';
+
+  const oldBucket='/storage/v1/object/public/news-media/';
+  const correctBucket='/storage/v1/object/public/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D8%B3%D8%A7%D9%86%D9%87/';
+
+  if(url.includes(oldBucket)){
+    return url.replace(oldBucket,correctBucket);
+  }
+
+  return url;
+}
+
 function makeElement(tag,className,text){
-const el=document.createElement(tag);
-if(className)el.className=className;
-if(text!==undefined)el.textContent=text;
-return el;
+  const el=document.createElement(tag);
+  if(className)el.className=className;
+  if(text!==undefined)el.textContent=text;
+  return el;
 }
 
 async function loadLiveNews(){
-area.innerHTML='';
-area.append(makeElement('div','news-status','در حال دریافت آخرین اخبار...'));
+  area.innerHTML='';
+  area.append(makeElement('div','news-status','در حال دریافت آخرین اخبار...'));
 
-try{
-const {data,error}=await db
-.from('news')
-.select('id,title,content,category,image_url,video_url,created_at')
-.eq('published',true)
-.order('created_at',{ascending:false});
+  try{
+    const {data,error}=await db
+      .from('news')
+      .select('id,title,content,category,image_url,video_url,created_at')
+      .eq('published',true)
+      .order('created_at',{ascending:false});
 
-if(error)throw error;
+    if(error)throw error;
 
-area.innerHTML='';
+    area.innerHTML='';
 
-if(!data || data.length===0){
-area.append(makeElement('div','news-status','هنوز خبری منتشر نشده است.'));
-return;
-}
+    if(!data || data.length===0){
+      area.append(makeElement('div','news-status','هنوز خبری منتشر نشده است.'));
+      return;
+    }
 
-data.forEach(news=>{
-const card=makeElement('article','live-news-card');
+    data.forEach(news=>{
+      const card=makeElement('article','live-news-card');
 
-if(news.image_url){
-const img=makeElement('img');
-img.src=news.image_url;
-img.alt=news.title||'تصویر خبر';
-img.loading='lazy';
-img.onerror=()=>img.remove();
-card.append(img);
-}
+      if(news.image_url){
+        const img=makeElement('img');
+        img.src=fixImageUrl(news.image_url);
+        img.alt=news.title||'تصویر خبر';
+        img.loading='lazy';
+        img.onerror=()=>{
+          console.error('خطای بارگذاری تصویر:',img.src);
+          img.style.display='none';
+        };
+        card.append(img);
+      }
 
-const body=makeElement('div','live-news-body');
-body.append(makeElement('span','category',news.category||'عمومی'));
-body.append(makeElement('h3','',news.title||'بدون عنوان'));
-body.append(makeElement('p','news-content',news.content||''));
+      const body=makeElement('div','live-news-body');
+      body.append(makeElement('span','category',news.category||'عمومی'));
+      body.append(makeElement('h3','',news.title||'بدون عنوان'));
+      body.append(makeElement('p','news-content',news.content||''));
 
-if(news.video_url){
-const video=makeElement('a','news-video-link','مشاهده ویدئوی خبر');
-video.href=news.video_url;
-video.target='_blank';
-video.rel='noopener noreferrer';
-body.append(video);
-}
+      if(news.video_url){
+        const video=makeElement('a','news-video-link','مشاهده ویدئوی خبر');
+        video.href=news.video_url;
+        video.target='_blank';
+        video.rel='noopener noreferrer';
+        body.append(video);
+      }
 
-const date=new Date(news.created_at);
-const dateText=isNaN(date.getTime())?'':date.toLocaleDateString('fa-IR');
-if(dateText){
-body.append(makeElement('div','live-news-date','تاریخ انتشار: '+dateText));
-}
+      const date=new Date(news.created_at);
+      const dateText=isNaN(date.getTime())?'':date.toLocaleDateString('fa-IR');
 
-card.append(body);
-area.append(card);
-});
+      if(dateText){
+        body.append(makeElement('div','live-news-date','تاریخ انتشار: '+dateText));
+      }
 
-}catch(error){
-console.error('News loading error:',error);
-area.innerHTML='';
-area.append(makeElement('div','news-status','دریافت اخبار با خطا مواجه شد. لطفاً بعداً دوباره تلاش کنید.'));
-}
+      card.append(body);
+      area.append(card);
+    });
+
+  }catch(error){
+    console.error('News loading error:',error);
+    area.innerHTML='';
+    area.append(makeElement('div','news-status','دریافت اخبار با خطا مواجه شد. لطفاً بعداً دوباره تلاش کنید.'));
+  }
 }
 
 loadLiveNews();
