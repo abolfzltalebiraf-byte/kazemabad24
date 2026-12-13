@@ -26,10 +26,12 @@ button:disabled{opacity:.5}
 .status{background:#f0f4f7;padding:12px;border-radius:9px;font-size:13px;line-height:2;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .post{border:1px solid #e5eaf0;border-radius:12px;padding:15px;margin:12px 0}
 .post h4{margin:0 0 8px}
-.post p{font-size:13px;color:#64748b}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+.post p{font-size:13px;color:#64748b;line-height:2}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
 .small{font-size:12px;color:#64748b;line-height:2}
+.media-preview{width:100%;max-height:300px;object-fit:contain;background:#f1f5f9;border-radius:10px;margin-top:12px}
+.media-label{font-size:12px;color:#64748b;margin-top:12px}
 </style>
 </head>
 <body>
@@ -40,6 +42,7 @@ button:disabled{opacity:.5}
 </header>
 
 <main>
+
 <section class="card" id="loginBox">
 <h3>ورود مدیر</h3>
 <label>ایمیل</label>
@@ -51,8 +54,10 @@ button:disabled{opacity:.5}
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <h3 id="formTitle">ثبت خبر جدید</h3>
+
 <label>عنوان خبر</label>
 <input id="title" maxlength="250" placeholder="عنوان خبر">
 
@@ -71,10 +76,18 @@ button:disabled{opacity:.5}
 <label>تصویر خبر</label>
 <input id="image" type="file" accept="image/*">
 
+<div id="imagePreview"></div>
+
 <label>ویدئوی خبر</label>
 <input id="video" type="file" accept="video/*">
 
-<p class="small">در ویرایش خبر، اگر فایل جدیدی انتخاب نکنید رسانه قبلی حفظ می‌شود.</p>
+<div id="videoPreview"></div>
+
+<p class="small">
+عکس حداکثر ۱۰ مگابایت و فیلم حداکثر ۵۰ مگابایت.
+در ویرایش، با انتخاب نکردن فایل جدید، رسانه قبلی حفظ می‌شود.
+</p>
+
 <button class="primary" id="saveBtn">انتشار خبر</button>
 <button class="primary secondary hidden" id="cancelBtn" style="margin-top:9px">لغو ویرایش</button>
 <div id="formMsg" class="status hidden"></div>
@@ -86,6 +99,7 @@ button:disabled{opacity:.5}
 <button class="primary secondary" id="refreshBtn">به‌روزرسانی اخبار</button>
 <button class="primary danger" id="logoutBtn" style="margin-top:12px">خروج از حساب</button>
 </div>
+
 </section>
 </main>
 
@@ -95,8 +109,11 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
 const SUPABASE_KEY='sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0';
 
+const BUCKET='اخبار-رسانه';
+
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+
 let editingId=null;
 
 function show(id,text){
@@ -111,14 +128,12 @@ async function isAdmin(user){
     .maybeSingle();
 
   if(error){
-    show('loginMsg','خطای بررسی دسترسی: '+error.message+
-      '\nشناسه حساب واردشده: '+user.id);
+    show('loginMsg','خطای بررسی دسترسی: '+error.message);
     return false;
   }
 
   if(!data){
-    show('loginMsg','برای این حساب دسترسی مدیریت پیدا نشد.'+
-      '\nشناسه حساب واردشده: '+user.id);
+    show('loginMsg','این حساب دسترسی مدیریت ندارد.');
     return false;
   }
 
@@ -161,21 +176,71 @@ $('loginBtn').onclick=async()=>{
   }
 };
 
+// پیش نمایش عکس
+$('image').onchange=()=>{
+  const file=$('image').files[0];
+  $('imagePreview').innerHTML='';
+
+  if(!file)return;
+
+  const img=document.createElement('img');
+  img.className='media-preview';
+  img.src=URL.createObjectURL(file);
+  $('imagePreview').append(img);
+};
+
+// پیش نمایش فیلم
+$('video').onchange=()=>{
+  const file=$('video').files[0];
+  $('videoPreview').innerHTML='';
+
+  if(!file)return;
+
+  const video=document.createElement('video');
+  video.className='media-preview';
+  video.controls=true;
+  video.src=URL.createObjectURL(file);
+  $('videoPreview').append(video);
+};
+
+// آپلود رسانه
 async function upload(file,kind,oldUrl){
   if(!file)return oldUrl||null;
 
-  const limit=kind==='video'?100:10;
+  const limit=kind==='video'?50:10;
+
   if(file.size>limit*1024*1024){
-    throw new Error('حجم فایل بیش از حد مجاز است.');
+    throw new Error(
+      'حجم فایل بیش از حد مجاز است. حداکثر '+limit+' مگابایت.'
+    );
   }
 
-  const name=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-  const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+name;
+  const allowed=kind==='image'
+    ?file.type.startsWith('image/')
+    :file.type.startsWith('video/');
 
-  const {error}=await db.storage.from('news-media').upload(path,file);
+  if(!allowed){
+    throw new Error('نوع فایل انتخاب‌شده معتبر نیست.');
+  }
+
+  const extension=(file.name.split('.').pop()||'file')
+    .toLowerCase().replace(/[^a-z0-9]/g,'');
+
+  const path=kind+'/'+Date.now()+'-'+
+    Math.random().toString(36).slice(2)+'.'+extension;
+
+  const {error}=await db.storage.from(BUCKET).upload(
+    path,file,{
+      cacheControl:'3600',
+      upsert:false,
+      contentType:file.type
+    }
+  );
+
   if(error)throw error;
 
-  return db.storage.from('news-media').getPublicUrl(path).data.publicUrl;
+  return db.storage.from(BUCKET)
+    .getPublicUrl(path).data.publicUrl;
 }
 
 function resetForm(){
@@ -185,6 +250,8 @@ function resetForm(){
   $('category').selectedIndex=0;
   $('image').value='';
   $('video').value='';
+  $('imagePreview').innerHTML='';
+  $('videoPreview').innerHTML='';
   $('formTitle').textContent='ثبت خبر جدید';
   $('saveBtn').textContent='انتشار خبر';
   $('cancelBtn').classList.add('hidden');
@@ -193,6 +260,7 @@ function resetForm(){
 
 $('cancelBtn').onclick=resetForm;
 
+// ثبت و ویرایش خبر
 $('saveBtn').onclick=async()=>{
   const title=$('title').value.trim();
 
@@ -202,11 +270,13 @@ $('saveBtn').onclick=async()=>{
   }
 
   const currentEditingId=editingId;
+
   $('saveBtn').disabled=true;
   $('saveBtn').textContent='در حال ذخیره...';
 
   try{
-    let oldImage=null,oldVideo=null;
+    let oldImage=null;
+    let oldVideo=null;
 
     if(currentEditingId){
       const {data,error}=await db.from('news')
@@ -214,12 +284,18 @@ $('saveBtn').onclick=async()=>{
         .eq('id',currentEditingId).single();
 
       if(error)throw error;
+
       oldImage=data.image_url;
       oldVideo=data.video_url;
     }
 
-    const image_url=await upload($('image').files[0],'image',oldImage);
-    const video_url=await upload($('video').files[0],'video',oldVideo);
+    const image_url=await upload(
+      $('image').files[0],'image',oldImage
+    );
+
+    const video_url=await upload(
+      $('video').files[0],'video',oldVideo
+    );
 
     const post={
       title,
@@ -233,7 +309,8 @@ $('saveBtn').onclick=async()=>{
     let result;
 
     if(currentEditingId){
-      result=await db.from('news').update(post).eq('id',currentEditingId);
+      result=await db.from('news')
+        .update(post).eq('id',currentEditingId);
     }else{
       result=await db.from('news').insert(post);
     }
@@ -241,7 +318,11 @@ $('saveBtn').onclick=async()=>{
     if(result.error)throw result.error;
 
     resetForm();
-    show('formMsg',currentEditingId?'خبر ویرایش شد.':'خبر با موفقیت منتشر شد.');
+
+    show('formMsg',
+      currentEditingId?'خبر ویرایش شد.':'خبر با موفقیت منتشر شد.'
+    );
+
     await loadNews();
 
   }catch(error){
@@ -252,10 +333,12 @@ $('saveBtn').onclick=async()=>{
   }
 };
 
+// نمایش عکس و فیلم در فهرست مدیریت
 async function loadNews(){
   $('newsItems').textContent='در حال دریافت اخبار...';
 
-  const {data,error}=await db.from('news').select('*')
+  const {data,error}=await db.from('news')
+    .select('*')
     .order('created_at',{ascending:false});
 
   if(error){
@@ -280,6 +363,43 @@ async function loadNews(){
     const p=document.createElement('p');
     p.textContent=n.category||'عمومی';
 
+    const content=document.createElement('p');
+    content.textContent=n.content||'';
+
+    box.append(h,p,content);
+
+    if(n.image_url){
+      const label=document.createElement('div');
+      label.className='media-label';
+      label.textContent='تصویر خبر';
+
+      const img=document.createElement('img');
+      img.className='media-preview';
+      img.src=n.image_url;
+      img.alt=n.title;
+      img.loading='lazy';
+
+      img.onerror=()=>{
+        label.textContent='تصویر قابل نمایش نیست؛ دسترسی مخزن را بررسی کنید.';
+      };
+
+      box.append(label,img);
+    }
+
+    if(n.video_url){
+      const label=document.createElement('div');
+      label.className='media-label';
+      label.textContent='ویدئوی خبر';
+
+      const video=document.createElement('video');
+      video.className='media-preview';
+      video.src=n.video_url;
+      video.controls=true;
+      video.preload='metadata';
+
+      box.append(label,video);
+    }
+
     const actions=document.createElement('div');
     actions.className='actions';
 
@@ -294,6 +414,8 @@ async function loadNews(){
       $('category').value=n.category||'عمومی';
       $('image').value='';
       $('video').value='';
+      $('imagePreview').innerHTML='';
+      $('videoPreview').innerHTML='';
       $('formTitle').textContent='ویرایش خبر';
       $('saveBtn').textContent='ذخیره ویرایش';
       $('cancelBtn').classList.remove('hidden');
@@ -308,7 +430,9 @@ async function loadNews(){
       if(!confirm('این خبر حذف شود؟'))return;
 
       del.disabled=true;
-      const {error}=await db.from('news').delete().eq('id',n.id);
+
+      const {error}=await db.from('news')
+        .delete().eq('id',n.id);
 
       if(error){
         alert('خطا: '+error.message);
@@ -319,7 +443,7 @@ async function loadNews(){
     };
 
     actions.append(edit,del);
-    box.append(h,p,actions);
+    box.append(actions);
     $('newsItems').append(box);
   });
 }
@@ -331,6 +455,7 @@ $('logoutBtn').onclick=async()=>{
   location.reload();
 };
 
+// بررسی نشست قبلی
 try{
   const {data,error}=await db.auth.getSession();
 
