@@ -80,24 +80,41 @@ footer{background:#0b1525;color:white;padding:30px 0 15px}
 footer h3{color:var(--gold)}
 footer p,footer a{color:#b9c3d1;font-size:12px}
 .copy{text-align:center;border-top:1px solid #ffffff19;margin-top:25px;padding-top:15px;font-size:11px;color:#8896a8}
+
 .live-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .live-news-card{background:white;border:1px solid #e9edf3;border-radius:15px;overflow:hidden;transition:.2s}
 .live-news-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #15243b12}
-.live-news-card img{width:100%;height:190px;object-fit:cover;display:block}
+.live-news-card img{
+width:100%;
+height:260px;
+object-fit:contain;
+display:block;
+background:#e9edf3;
+}
 .live-news-body{padding:17px}
 .live-news-body h3{font-size:16px;color:var(--navy);margin:7px 0;line-height:1.8}
 .live-news-body .news-content{font-size:13px;color:#64748b;white-space:pre-wrap;overflow-wrap:anywhere}
 .live-news-date{font-size:11px;color:#929bab;margin-top:12px}
 .news-video-link{display:inline-block;margin-top:12px;color:#245b89;font-size:12px;font-weight:700}
 .news-status{background:white;border:1px solid #e9edf3;border-radius:12px;padding:20px;color:#64748b;font-size:13px;grid-column:1/-1;text-align:center}
+
 @media(max-width:700px){
-.brand h1{font-size:21px}.brand-label{display:none}
-.hero-content{padding:35px 23px}.hero h2{font-size:26px}
-.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}
-.tiles{grid-template-columns:1fr 1fr}.footergrid{grid-template-columns:1fr}
+.brand h1{font-size:21px}
+.brand-label{display:none}
+.hero-content{padding:35px 23px}
+.hero h2{font-size:26px}
+.grid{grid-template-columns:1fr 1fr}
+.feature{grid-template-columns:1fr}
+.tiles{grid-template-columns:1fr 1fr}
+.footergrid{grid-template-columns:1fr}
 .live-news-grid{grid-template-columns:1fr 1fr}
+.live-news-card img{height:230px}
 }
-@media(max-width:420px){.grid,.live-news-grid{grid-template-columns:1fr}.card-art{height:125px}}
+@media(max-width:420px){
+.grid,.live-news-grid{grid-template-columns:1fr}
+.card-art{height:125px}
+.live-news-card img{height:250px}
+}
 </style>
 </head>
 <body>
@@ -116,9 +133,12 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 </div></header>
 
 <nav><div class="container navinner">
-<a href="#home">صفحه اصلی</a><a href="#news">آخرین اخبار</a>
-<a href="#village">اخبار روستا</a><a href="#mosque">مسجد</a>
-<a href="#religion">هیئت‌ها</a><a href="#culture">فرهنگی و اجتماعی</a>
+<a href="#home">صفحه اصلی</a>
+<a href="#news">آخرین اخبار</a>
+<a href="#village">اخبار روستا</a>
+<a href="#mosque">مسجد</a>
+<a href="#religion">هیئت‌ها</a>
+<a href="#culture">فرهنگی و اجتماعی</a>
 <a href="#contact">ارتباط با ما</a>
 </div></nav>
 
@@ -128,6 +148,7 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 </div></div>
 
 <main class="container" id="home">
+
 <section class="hero"><div class="hero-content">
 <div class="eyebrow">KAZEMABAD 24 • LOCAL MEDIA</div>
 <h2>روایت کاظم‌آباد؛<br>از مردم، برای مردم</h2>
@@ -137,15 +158,28 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 
 <section class="section" id="news">
 <div class="section-head"><h2>خبرها و گزارش‌ها</h2><span>تازه‌ترین مطالب پایگاه خبری</span></div>
+
 <div class="feature">
-<div class="feature-main"><div class="eyebrow">KAZEMABAD 24</div><h3>اخبار و رویدادهای کاظم‌آباد</h3><p>پیگیر اتفاقات، فعالیت‌ها و مسائل روز روستا باشید.</p></div>
+<div class="feature-main">
+<div class="eyebrow">KAZEMABAD 24</div>
+<h3>اخبار و رویدادهای کاظم‌آباد</h3>
+<p>پیگیر اتفاقات، فعالیت‌ها و مسائل روز روستا باشید.</p>
+</div>
 <div class="feature-side">
 <div class="side-item"><strong>اخبار عمرانی و خدماتی روستا</strong><span>پیگیری اقدامات و پروژه‌های محلی</span></div>
 <div class="side-item"><strong>مطالبات و پیام‌های مردمی</strong><span>انعکاس صدای شهروندان</span></div>
 <div class="side-item"><strong>گزارش‌ها و مصاحبه‌ها</strong><span>روایت چهره‌ها و فعالان محلی</span></div>
-</div></div>
-<div class="section-head" style="margin-top:32px"><h2>آخرین اخبار منتشرشده</h2><span>اخبار زنده کاظم‌آباد۲۴</span></div>
-<div id="liveNews" class="live-news-grid"><div class="news-status">در حال دریافت آخرین اخبار...</div></div>
+</div>
+</div>
+
+<div class="section-head" style="margin-top:32px">
+<h2>آخرین اخبار منتشرشده</h2>
+<span>اخبار زنده کاظم‌آباد۲۴</span>
+</div>
+
+<div id="liveNews" class="live-news-grid">
+<div class="news-status">در حال دریافت آخرین اخبار...</div>
+</div>
 </section>
 
 <section class="section" id="village">
@@ -154,7 +188,8 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 <article class="card"><div class="card-art">⌂</div><div class="card-body"><span class="category">عمران و آبادانی</span><h3>اخبار پروژه‌ها و فعالیت‌های عمرانی</h3><p>پوشش اقدامات و خدمات روستایی.</p></div></article>
 <article class="card"><div class="card-art">◉</div><div class="card-body"><span class="category">مطالبات مردمی</span><h3>صدای مردم و مسائل روستا</h3><p>بازتاب مشکلات و درخواست‌های شهروندان.</p></div></article>
 <article class="card"><div class="card-art">▣</div><div class="card-body"><span class="category">گزارش خبری</span><h3>تصاویر و گزارش‌های میدانی</h3><p>روایت تصویری از رویدادهای محلی.</p></div></article>
-</div></section>
+</div>
+</section>
 
 <section class="section" id="mosque">
 <div class="section-head"><h2>مسجد و فعالیت‌های مذهبی</h2><span>پایگاه فرهنگی و معنوی</span></div>
@@ -162,7 +197,8 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 <article class="card"><div class="card-art">☪</div><div class="card-body"><span class="category">مسجد امام حسن مجتبی (ع)</span><h3>اخبار و برنامه‌های مسجد</h3><p>اطلاع‌رسانی مراسم، جلسات و فعالیت‌های مسجد.</p></div></article>
 <article class="card"><div class="card-art">۞</div><div class="card-body"><span class="category">قرآن و معارف</span><h3>محافل قرآنی و جلسات مذهبی</h3><p>انعکاس برنامه‌های دینی و قرآنی.</p></div></article>
 <article class="card"><div class="card-art">✦</div><div class="card-body"><span class="category">مناسبت‌ها</span><h3>مراسم و مناسبت‌های مذهبی</h3><p>اخبار مراسم و مناسبت‌های ملی و مذهبی.</p></div></article>
-</div></section>
+</div>
+</section>
 
 <section class="section" id="religion">
 <div class="section-head"><h2>هیئت‌ها و مجموعه‌های مذهبی</h2><span>فرهنگ اهل‌بیت (ع)</span></div>
@@ -171,7 +207,8 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 <div class="tile"><div class="symbol">✧</div><h3>هیئت حضرت علی‌اکبر (ع)</h3><p>برنامه‌های هیئت</p></div>
 <div class="tile"><div class="symbol">۞</div><h3>ستاد شهدای کاظم‌آباد</h3><p>فرهنگ ایثار و شهادت</p></div>
 <div class="tile"><div class="symbol">❖</div><h3>موکب حضرت ام‌البنین (س)</h3><p>فعالیت‌های خدمت‌رسانی</p></div>
-</div></section>
+</div>
+</section>
 
 <section class="section" id="culture">
 <div class="section-head"><h2>فرهنگی، هنری و اجتماعی</h2><span>فعالیت‌ها و استعدادهای محلی</span></div>
@@ -179,17 +216,22 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 <article class="card"><div class="card-art">▣</div><div class="card-body"><span class="category">رسانه تصویری</span><h3>مصاحبه و مستندهای محلی</h3><p>معرفی چهره‌ها و فعالان فرهنگی و هنری.</p></div></article>
 <article class="card"><div class="card-art">♫</div><div class="card-body"><span class="category">فرهنگ و هنر</span><h3>رویدادها و فعالیت‌های فرهنگی</h3><p>پوشش برنامه‌های فرهنگی و هنری.</p></div></article>
 <article class="card"><div class="card-art">♥</div><div class="card-body"><span class="category">جامعه محلی</span><h3>اخبار و مشارکت اجتماعی</h3><p>معرفی فعالیت‌های مردمی و داوطلبانه.</p></div></article>
-</div></section>
+</div>
+</section>
 
 <section class="contact" id="contact">
-<div><h2>با کاظم‌آباد۲۴ همراه باشید</h2>
+<div>
+<h2>با کاظم‌آباد۲۴ همراه باشید</h2>
 <p>برای ارسال خبر، گزارش، تصویر و مطالبات مردمی با ما در ارتباط باشید.</p>
-<strong>مدیریت رسانه: ابوالفضل طالبی</strong></div>
+<strong>مدیریت رسانه: ابوالفضل طالبی</strong>
+</div>
 <div class="social">
 <a href="https://www.instagram.com/kazemabad24" target="_blank" rel="noopener">اینستاگرام</a>
 <a href="https://x.com/kazemabad24" target="_blank" rel="noopener">ایکس</a>
 <a href="https://rubika.ir/Kazemabad24" target="_blank" rel="noopener">روبیکا</a>
-</div></section>
+</div>
+</section>
+
 </main>
 
 <footer><div class="container">
@@ -210,18 +252,9 @@ const db=createClient(
 
 const area=document.getElementById('liveNews');
 
-/* تبدیل آدرس قدیمی باکت به نام باکت واقعی */
+/* آدرس تصویر بدون تغییر استفاده می‌شود */
 function fixImageUrl(url){
-  if(!url)return '';
-
-  const oldBucket='/storage/v1/object/public/news-media/';
-  const correctBucket='/storage/v1/object/public/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D8%B3%D8%A7%D9%86%D9%87/';
-
-  if(url.includes(oldBucket)){
-    return url.replace(oldBucket,correctBucket);
-  }
-
-  return url;
+  return url || '';
 }
 
 function makeElement(tag,className,text){
@@ -259,10 +292,12 @@ async function loadLiveNews(){
         img.src=fixImageUrl(news.image_url);
         img.alt=news.title||'تصویر خبر';
         img.loading='lazy';
+
         img.onerror=()=>{
           console.error('خطای بارگذاری تصویر:',img.src);
           img.style.display='none';
         };
+
         card.append(img);
       }
 
