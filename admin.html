@@ -1,1 +1,347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت | کاظم‌آباد۲۴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;font-family:Tahoma,Arial;color:#172033}
+header{background:linear-gradient(120deg,#10243b,#17634f);color:#fff;padding:27px 18px}
+header h2{margin:0 0 8px;font-size:23px}
+header p{margin:0;color:#dcebe6;font-size:13px}
+main{max-width:850px;margin:25px auto;padding:0 14px}
+.card{background:#fff;padding:22px;border-radius:17px;margin-bottom:18px;box-shadow:0 5px 25px #10243b0d}
+h3{margin:0 0 18px;font-size:18px}
+label{display:block;font-size:13px;margin:12px 0 6px;color:#475569}
+input,textarea,select{width:100%;padding:13px;margin:5px 0 12px;border:1px solid #dbe2ea;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:140px;resize:vertical;line-height:2}
+button{background:#126b52;color:white;border:0;border-radius:10px;padding:13px 18px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.primary{width:100%;font-weight:bold}
+.secondary{background:#e8eef5;color:#23364b}
+.danger{background:#b42318}
+.small{font-size:12px;color:#64748b;line-height:1.9}
+.hidden{display:none!important}
+.post{border:1px solid #e6ebf1;border-radius:12px;padding:15px;margin:12px 0}
+.post h4{margin:0 0 8px}
+.post p{font-size:13px;color:#64748b;margin:5px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:100px}
+.status{padding:10px;border-radius:9px;background:#f1f5f9;margin-top:12px;font-size:13px;line-height:1.8}
+#logout{margin-top:15px}
+.badge{font-size:11px;background:#e8f5ef;color:#126b52;padding:5px 9px;border-radius:20px}
+</style>
+</head>
+<body>
 
+<header>
+<h2>کاظم‌آباد۲۴</h2>
+<p>سامانه مدیریت پایگاه خبری روستا</p>
+</header>
+
+<main>
+
+<section class="card" id="loginBox">
+<h3>ورود مدیر</h3>
+<label>ایمیل حساب</label>
+<input id="email" type="email" placeholder="ایمیل ثبت‌شده در سوپابیس">
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور">
+<button class="primary" id="loginBtn">ورود به پنل مدیریت</button>
+<div id="loginMsg" class="status hidden"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<h3 id="formTitle">ثبت و انتشار خبر جدید</h3>
+
+<label>عنوان خبر</label>
+<input id="title" maxlength="250" placeholder="عنوان خبر را وارد کنید">
+
+<label>دسته‌بندی</label>
+<select id="category">
+<option>عمومی</option>
+<option>اخبار روستا</option>
+<option>مسجد و مراسم مذهبی</option>
+<option>فرهنگی و اجتماعی</option>
+<option>دهیاری و عمران</option>
+</select>
+
+<label>متن کامل خبر</label>
+<textarea id="content" placeholder="متن خبر را بنویسید..."></textarea>
+
+<label>تصویر خبر</label>
+<input id="image" type="file" accept="image/*">
+
+<label>ویدئوی خبر</label>
+<input id="video" type="file" accept="video/*">
+
+<p class="small">برای ویرایش خبر، فایل جدید اختیاری است؛ اگر فایلی انتخاب نکنید، رسانه قبلی حفظ می‌شود.</p>
+
+<button class="primary" id="saveBtn">انتشار خبر</button>
+<button class="secondary primary hidden" id="cancelBtn" style="margin-top:9px">لغو ویرایش</button>
+<div id="formMsg" class="status hidden"></div>
+</div>
+
+<div class="card">
+<h3>مدیریت اخبار <span class="badge">اخبار منتشرشده</span></h3>
+<div id="newsItems">در حال دریافت اخبار...</div>
+<button class="secondary primary" id="refreshBtn">به‌روزرسانی فهرست اخبار</button>
+<button class="danger primary" id="logoutBtn">خروج از حساب</button>
+</div>
+
+</section>
+</main>
+
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
+const sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0='کلید_قابل_انتشار_خودت_را_اینجا_بگذار';
+
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+let editingId=null;
+let currentUser=null;
+
+function message(id,text){
+  $(id).textContent=text;
+  $(id).classList.remove('hidden');
+}
+
+function clearForm(){
+  editingId=null;
+  $('title').value='';
+  $('content').value='';
+  $('category').selectedIndex=0;
+  $('image').value='';
+  $('video').value='';
+  $('formTitle').textContent='ثبت و انتشار خبر جدید';
+  $('saveBtn').textContent='انتشار خبر';
+  $('cancelBtn').classList.add('hidden');
+  $('formMsg').classList.add('hidden');
+}
+
+async function checkAdmin(user){
+  const {data,error}=await db
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id',user.id)
+    .maybeSingle();
+
+  return !error && !!data;
+}
+
+async function showDashboard(user){
+  currentUser=user;
+  $('loginBox').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  await loadNews();
+}
+
+$('loginBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim();
+  const password=$('password').value;
+
+  if(!email||!password){
+    message('loginMsg','ایمیل و رمز عبور را وارد کنید.');
+    return;
+  }
+
+  $('loginBtn').disabled=true;
+  $('loginBtn').textContent='در حال ورود...';
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    message('loginMsg','ورود ناموفق بود. ایمیل و رمز عبور را بررسی کنید.');
+    $('loginBtn').disabled=false;
+    $('loginBtn').textContent='ورود به پنل مدیریت';
+    return;
+  }
+
+  const allowed=await checkAdmin(data.user);
+
+  if(!allowed){
+    await db.auth.signOut();
+    message('loginMsg','این حساب اجازه مدیریت سایت را ندارد.');
+    $('loginBtn').disabled=false;
+    $('loginBtn').textContent='ورود به پنل مدیریت';
+    return;
+  }
+
+  await showDashboard(data.user);
+});
+
+async function uploadFile(file,type,oldUrl){
+  if(!file)return oldUrl||null;
+
+  const maxSize=type==='video'?100*1024*1024:10*1024*1024;
+  if(file.size>maxSize){
+    throw new Error(type==='video'?'حجم ویدئو باید کمتر از ۱۰۰ مگابایت باشد.':'حجم تصویر باید کمتر از ۱۰ مگابایت باشد.');
+  }
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+safeName;
+
+  const {error}=await db.storage.from('news-media').upload(path,file);
+  if(error)throw error;
+
+  const {data}=db.storage.from('news-media').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+$('saveBtn').addEventListener('click',async()=>{
+  const title=$('title').value.trim();
+  const content=$('content').value.trim();
+  const category=$('category').value;
+
+  if(!title){
+    message('formMsg','لطفاً عنوان خبر را وارد کنید.');
+    return;
+  }
+
+  $('saveBtn').disabled=true;
+  $('saveBtn').textContent='در حال ذخیره...';
+
+  try{
+    let oldImage=null,oldVideo=null;
+
+    if(editingId){
+      const {data,error}=await db.from('news')
+        .select('image_url,video_url')
+        .eq('id',editingId)
+        .single();
+      if(error)throw error;
+      oldImage=data.image_url;
+      oldVideo=data.video_url;
+    }
+
+    const image_url=await uploadFile($('image').files[0],'image',oldImage);
+    const video_url=await uploadFile($('video').files[0],'video',oldVideo);
+
+    const post={
+      title,
+      content,
+      category,
+      image_url,
+      video_url,
+      published:true
+    };
+
+    let result;
+
+    if(editingId){
+      result=await db.from('news').update(post).eq('id',editingId);
+    }else{
+      result=await db.from('news').insert(post);
+    }
+
+    if(result.error)throw result.error;
+
+    message('formMsg',editingId?'خبر با موفقیت ویرایش شد.':'خبر با موفقیت منتشر شد.');
+    clearForm();
+    await loadNews();
+
+  }catch(error){
+    message('formMsg','خطا: '+(error.message||'عملیات انجام نشد.'));
+  }finally{
+    $('saveBtn').disabled=false;
+    $('saveBtn').textContent=editingId?'ذخیره ویرایش':'انتشار خبر';
+  }
+});
+
+function editNews(n){
+  editingId=n.id;
+  $('title').value=n.title||'';
+  $('content').value=n.content||'';
+  $('category').value=n.category||'عمومی';
+  $('image').value='';
+  $('video').value='';
+  $('formTitle').textContent='ویرایش خبر';
+  $('saveBtn').textContent='ذخیره ویرایش';
+  $('cancelBtn').classList.remove('hidden');
+  $('formMsg').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('cancelBtn').addEventListener('click',clearForm);
+
+async function loadNews(){
+  $('newsItems').textContent='در حال دریافت اخبار...';
+
+  const {data,error}=await db.from('news')
+    .select('*')
+    .eq('published',true)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    $('newsItems').textContent='خطا در دریافت اخبار: '+error.message;
+    return;
+  }
+
+  $('newsItems').innerHTML='';
+
+  if(!data.length){
+    $('newsItems').textContent='هنوز خبری منتشر نشده است.';
+    return;
+  }
+
+  data.forEach(n=>{
+    const div=document.createElement('div');
+    div.className='post';
+
+    const h=document.createElement('h4');
+    h.textContent=n.title;
+
+    const p=document.createElement('p');
+    p.textContent=(n.category||'عمومی')+' | '+new Date(n.created_at).toLocaleDateString('fa-IR');
+
+    const actions=document.createElement('div');
+    actions.className='actions';
+
+    const edit=document.createElement('button');
+    edit.className='secondary';
+    edit.textContent='ویرایش';
+    edit.addEventListener('click',()=>editNews(n));
+
+    const del=document.createElement('button');
+    del.className='danger';
+    del.textContent='حذف خبر';
+    del.addEventListener('click',async()=>{
+      if(!confirm('از حذف این خبر مطمئن هستید؟'))return;
+      del.disabled=true;
+      const {error}=await db.from('news').delete().eq('id',n.id);
+      if(error){
+        alert('خطا در حذف: '+error.message);
+        del.disabled=false;
+      }else{
+        await loadNews();
+      }
+    });
+
+    actions.append(edit,del);
+    div.append(h,p,actions);
+    $('newsItems').append(div);
+  });
+}
+
+$('refreshBtn').addEventListener('click',loadNews);
+
+$('logoutBtn').addEventListener('click',async()=>{
+  await db.auth.signOut();
+  location.reload();
+});
+
+const {data:sessionData}=await db.auth.getSession();
+if(sessionData.session){
+  const allowed=await checkAdmin(sessionData.session.user);
+  if(allowed)await showDashboard(sessionData.session.user);
+  else await db.auth.signOut();
+}
+</script>
+</body>
+  </html>
