@@ -101,7 +101,9 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
 const SUPABASE_KEY='sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0';
 
-const BUCKET='news-media';
+/* نام صحیح مخزن تصاویر */
+const BUCKET='اخبار-رسانه';
+
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let editingId=null;
@@ -109,6 +111,41 @@ let editingId=null;
 function show(id,text){
   $(id).textContent=text;
   $(id).classList.remove('hidden');
+}
+
+/* اصلاح آدرس تصاویر قدیمی */
+function fixMediaUrl(url){
+  if(!url)return '';
+
+  try{
+    const parsed=new URL(url,SUPABASE_URL);
+    const marker='/storage/v1/object/';
+    const index=parsed.pathname.indexOf(marker);
+
+    if(index!==-1){
+      const prefix=parsed.pathname.slice(0,index+marker.length);
+      const rest=parsed.pathname.slice(index+marker.length);
+      const parts=rest.split('/');
+
+      if(parts.length>=2){
+        let bucketName=parts[1];
+
+        try{
+          bucketName=decodeURIComponent(bucketName);
+        }catch(e){}
+
+        if(bucketName==='news-media'){
+          parts[1]=encodeURIComponent(BUCKET);
+          parsed.pathname=prefix+parts.join('/');
+        }
+      }
+    }
+
+    return parsed.toString();
+  }catch(error){
+    console.error('آدرس رسانه نامعتبر است:',error);
+    return url;
+  }
 }
 
 async function isAdmin(user){
@@ -119,10 +156,12 @@ async function isAdmin(user){
     show('loginMsg','خطای بررسی دسترسی: '+error.message);
     return false;
   }
+
   if(!data){
     show('loginMsg','این حساب دسترسی مدیریت ندارد.');
     return false;
   }
+
   return true;
 }
 
@@ -146,9 +185,14 @@ $('loginBtn').onclick=async()=>{
 
   try{
     const {data,error}=await db.auth.signInWithPassword({email,password});
-    if(error)show('loginMsg','خطای ورود: '+error.message);
-    else if(!await isAdmin(data.user))await db.auth.signOut();
-    else await openPanel();
+
+    if(error){
+      show('loginMsg','خطای ورود: '+error.message);
+    }else if(!await isAdmin(data.user)){
+      await db.auth.signOut();
+    }else{
+      await openPanel();
+    }
   }catch(error){
     show('loginMsg','خطا: '+error.message);
   }finally{
@@ -161,6 +205,7 @@ $('image').onchange=()=>{
   const file=$('image').files[0];
   $('imagePreview').innerHTML='';
   if(!file)return;
+
   const img=document.createElement('img');
   img.className='media-preview';
   img.src=URL.createObjectURL(file);
@@ -171,6 +216,7 @@ $('video').onchange=()=>{
   const file=$('video').files[0];
   $('videoPreview').innerHTML='';
   if(!file)return;
+
   const video=document.createElement('video');
   video.className='media-preview';
   video.controls=true;
@@ -178,10 +224,12 @@ $('video').onchange=()=>{
   $('videoPreview').append(video);
 };
 
+/* آپلود در مخزن صحیح */
 async function upload(file,kind,oldUrl){
   if(!file)return oldUrl||null;
 
   const limit=kind==='video'?50:10;
+
   if(file.size>limit*1024*1024){
     throw new Error('حجم فایل بیش از حد مجاز است. حداکثر '+limit+' مگابایت.');
   }
@@ -190,7 +238,9 @@ async function upload(file,kind,oldUrl){
     ?file.type.startsWith('image/')
     :file.type.startsWith('video/');
 
-  if(!allowed)throw new Error('نوع فایل انتخاب‌شده معتبر نیست.');
+  if(!allowed){
+    throw new Error('نوع فایل انتخاب‌شده معتبر نیست.');
+  }
 
   const extension=(file.name.split('.').pop()||'file')
     .toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -198,18 +248,20 @@ async function upload(file,kind,oldUrl){
   const path=kind+'/'+Date.now()+'-'+
     Math.random().toString(36).slice(2)+'.'+extension;
 
-  // نام باکت اصلی؛ بدون کدگذاری دستی در نام
   const storage=db.storage.from(BUCKET);
 
-  const {error}=await storage.upload(path,file,{
+  const {data:uploaded,error}=await storage.upload(path,file,{
     cacheControl:'3600',
     upsert:false,
     contentType:file.type
   });
 
-  if(error)throw new Error('خطای آپلود رسانه: '+error.message);
+  if(error){
+    throw new Error('خطای آپلود در مخزن '+BUCKET+': '+error.message);
+  }
 
-  const {data}=storage.getPublicUrl(path);
+  const {data}=storage.getPublicUrl(uploaded.path);
+
   return data.publicUrl;
 }
 
@@ -232,6 +284,7 @@ $('cancelBtn').onclick=resetForm;
 
 $('saveBtn').onclick=async()=>{
   const title=$('title').value.trim();
+
   if(!title){
     show('formMsg','عنوان خبر را وارد کنید.');
     return;
@@ -248,7 +301,9 @@ $('saveBtn').onclick=async()=>{
       const {data,error}=await db.from('news')
         .select('image_url,video_url')
         .eq('id',currentEditingId).single();
+
       if(error)throw error;
+
       oldImage=data.image_url;
       oldVideo=data.video_url;
     }
@@ -266,6 +321,7 @@ $('saveBtn').onclick=async()=>{
     };
 
     let result;
+
     if(currentEditingId){
       result=await db.from('news').update(post).eq('id',currentEditingId);
     }else{
@@ -310,22 +366,30 @@ async function loadNews(){
 
     const h=document.createElement('h4');
     h.textContent=n.title;
+
     const p=document.createElement('p');
     p.textContent=n.category||'عمومی';
+
     const content=document.createElement('p');
     content.textContent=n.content||'';
+
     box.append(h,p,content);
 
     if(n.image_url){
       const label=document.createElement('div');
       label.className='media-label';
       label.textContent='تصویر خبر';
+
       const img=document.createElement('img');
       img.className='media-preview';
-      img.src=n.image_url;
+      img.src=fixMediaUrl(n.image_url);
       img.alt=n.title;
       img.loading='lazy';
-      img.onerror=()=>label.textContent='تصویر قابل نمایش نیست؛ آدرس یا دسترسی مخزن را بررسی کنید.';
+
+      img.onerror=()=>{
+        label.textContent='تصویر بارگذاری نشد؛ دسترسی مخزن یا آدرس فایل را بررسی کنید.';
+      };
+
       box.append(label,img);
     }
 
@@ -333,11 +397,13 @@ async function loadNews(){
       const label=document.createElement('div');
       label.className='media-label';
       label.textContent='ویدئوی خبر';
+
       const video=document.createElement('video');
       video.className='media-preview';
-      video.src=n.video_url;
+      video.src=fixMediaUrl(n.video_url);
       video.controls=true;
       video.preload='metadata';
+
       box.append(label,video);
     }
 
@@ -347,6 +413,7 @@ async function loadNews(){
     const edit=document.createElement('button');
     edit.className='secondary';
     edit.textContent='ویرایش';
+
     edit.onclick=()=>{
       editingId=n.id;
       $('title').value=n.title||'';
@@ -365,14 +432,20 @@ async function loadNews(){
     const del=document.createElement('button');
     del.className='danger';
     del.textContent='حذف';
+
     del.onclick=async()=>{
       if(!confirm('این خبر حذف شود؟'))return;
+
       del.disabled=true;
+
       const {error}=await db.from('news').delete().eq('id',n.id);
+
       if(error){
         alert('خطا: '+error.message);
         del.disabled=false;
-      }else await loadNews();
+      }else{
+        await loadNews();
+      }
     };
 
     actions.append(edit,del);
@@ -390,10 +463,15 @@ $('logoutBtn').onclick=async()=>{
 
 try{
   const {data,error}=await db.auth.getSession();
+
   if(error)throw error;
+
   if(data.session){
-    if(await isAdmin(data.session.user))await openPanel();
-    else await db.auth.signOut();
+    if(await isAdmin(data.session.user)){
+      await openPanel();
+    }else{
+      await db.auth.signOut();
+    }
   }
 }catch(error){
   show('loginMsg','خطای بررسی نشست: '+error.message);
