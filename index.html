@@ -245,16 +245,51 @@ background:#e9edf3;
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
+const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
+const IMAGE_BUCKET='اخبار-رسانه';
+
 const db=createClient(
-  'https://miolixkgvbuctigfzxhz.supabase.co',
+  SUPABASE_URL,
   'sb_publishable_bcUBArrg9rJd0D5dBarE4g_GKcl4RX0'
 );
 
 const area=document.getElementById('liveNews');
 
-/* آدرس تصویر بدون تغییر استفاده می‌شود */
+/* اصلاح آدرس تصاویر قدیمی و جدید مخزن تصاویر */
 function fixImageUrl(url){
-  return url || '';
+  if(!url) return '';
+
+  const encodedBucket=encodeURIComponent(IMAGE_BUCKET);
+
+  try{
+    const imageUrl=new URL(url,SUPABASE_URL);
+
+    const storageMarker='/storage/v1/object/';
+    const markerIndex=imageUrl.pathname.indexOf(storageMarker);
+
+    if(markerIndex!==-1){
+      const prefix=imageUrl.pathname.slice(0,markerIndex+storageMarker.length);
+      const remaining=imageUrl.pathname.slice(markerIndex+storageMarker.length);
+      const parts=remaining.split('/');
+
+      if(parts.length>=2){
+        const objectType=parts[0];
+        const oldBucket=decodeURIComponent(parts[1]);
+
+        if(objectType==='public' || objectType==='sign' || objectType==='authenticated'){
+          if(oldBucket==='news-media' || oldBucket===IMAGE_BUCKET){
+            parts[1]=encodedBucket;
+            imageUrl.pathname=prefix+parts.join('/');
+          }
+        }
+      }
+    }
+
+    return imageUrl.toString();
+  }catch(error){
+    console.error('آدرس تصویر نامعتبر است:',url,error);
+    return url;
+  }
 }
 
 function makeElement(tag,className,text){
