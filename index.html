@@ -84,19 +84,14 @@ footer p,footer a{color:#b9c3d1;font-size:12px}
 .live-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .live-news-card{background:white;border:1px solid #e9edf3;border-radius:15px;overflow:hidden;transition:.2s}
 .live-news-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #15243b12}
-.live-news-card img{
-width:100%;
-height:260px;
-object-fit:contain;
-display:block;
-background:#e9edf3;
-}
+.live-news-card img{width:100%;height:260px;object-fit:contain;display:block;background:#e9edf3}
 .live-news-body{padding:17px}
 .live-news-body h3{font-size:16px;color:var(--navy);margin:7px 0;line-height:1.8}
 .live-news-body .news-content{font-size:13px;color:#64748b;white-space:pre-wrap;overflow-wrap:anywhere}
 .live-news-date{font-size:11px;color:#929bab;margin-top:12px}
 .news-video-link{display:inline-block;margin-top:12px;color:#245b89;font-size:12px;font-weight:700}
 .news-status{background:white;border:1px solid #e9edf3;border-radius:12px;padding:20px;color:#64748b;font-size:13px;grid-column:1/-1;text-align:center}
+.live-news-card video{width:100%;max-height:300px;display:block;background:#101d32;margin-top:12px}
 
 @media(max-width:700px){
 .brand h1{font-size:21px}
@@ -246,7 +241,6 @@ background:#e9edf3;
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL='https://miolixkgvbuctigfzxhz.supabase.co';
-const IMAGE_BUCKET='اخبار-رسانه';
 
 const db=createClient(
   SUPABASE_URL,
@@ -255,47 +249,15 @@ const db=createClient(
 
 const area=document.getElementById('liveNews');
 
-/* اصلاح آدرس تصاویر قدیمی و جدید مخزن تصاویر */
+// آدرس تصویر دقیقاً همان آدرسی است که پنل مدیریت ذخیره کرده است.
 function fixImageUrl(url){
-  if(!url) return '';
-
-  const encodedBucket=encodeURIComponent(IMAGE_BUCKET);
-
-  try{
-    const imageUrl=new URL(url,SUPABASE_URL);
-
-    const storageMarker='/storage/v1/object/';
-    const markerIndex=imageUrl.pathname.indexOf(storageMarker);
-
-    if(markerIndex!==-1){
-      const prefix=imageUrl.pathname.slice(0,markerIndex+storageMarker.length);
-      const remaining=imageUrl.pathname.slice(markerIndex+storageMarker.length);
-      const parts=remaining.split('/');
-
-      if(parts.length>=2){
-        const objectType=parts[0];
-        const oldBucket=decodeURIComponent(parts[1]);
-
-        if(objectType==='public' || objectType==='sign' || objectType==='authenticated'){
-          if(oldBucket==='news-media' || oldBucket===IMAGE_BUCKET){
-            parts[1]=encodedBucket;
-            imageUrl.pathname=prefix+parts.join('/');
-          }
-        }
-      }
-    }
-
-    return imageUrl.toString();
-  }catch(error){
-    console.error('آدرس تصویر نامعتبر است:',url,error);
-    return url;
-  }
+  return url || '';
 }
 
 function makeElement(tag,className,text){
   const el=document.createElement(tag);
-  if(className)el.className=className;
-  if(text!==undefined)el.textContent=text;
+  if(className) el.className=className;
+  if(text!==undefined) el.textContent=text;
   return el;
 }
 
@@ -310,7 +272,7 @@ async function loadLiveNews(){
       .eq('published',true)
       .order('created_at',{ascending:false});
 
-    if(error)throw error;
+    if(error) throw error;
 
     area.innerHTML='';
 
@@ -325,32 +287,33 @@ async function loadLiveNews(){
       if(news.image_url){
         const img=makeElement('img');
         img.src=fixImageUrl(news.image_url);
-        img.alt=news.title||'تصویر خبر';
+        img.alt=news.title || 'تصویر خبر';
         img.loading='lazy';
 
         img.onerror=()=>{
           console.error('خطای بارگذاری تصویر:',img.src);
-          img.style.display='none';
+          img.alt='تصویر خبر بارگذاری نشد';
         };
 
         card.append(img);
       }
 
       const body=makeElement('div','live-news-body');
-      body.append(makeElement('span','category',news.category||'عمومی'));
-      body.append(makeElement('h3','',news.title||'بدون عنوان'));
-      body.append(makeElement('p','news-content',news.content||''));
+      body.append(makeElement('span','category',news.category || 'عمومی'));
+      body.append(makeElement('h3','',news.title || 'بدون عنوان'));
+      body.append(makeElement('p','news-content',news.content || ''));
 
       if(news.video_url){
-        const video=makeElement('a','news-video-link','مشاهده ویدئوی خبر');
-        video.href=news.video_url;
-        video.target='_blank';
-        video.rel='noopener noreferrer';
+        const video=makeElement('video','');
+        video.controls=true;
+        video.playsInline=true;
+        video.preload='metadata';
+        video.src=news.video_url;
         body.append(video);
       }
 
       const date=new Date(news.created_at);
-      const dateText=isNaN(date.getTime())?'':date.toLocaleDateString('fa-IR');
+      const dateText=isNaN(date.getTime()) ? '' : date.toLocaleDateString('fa-IR');
 
       if(dateText){
         body.append(makeElement('div','live-news-date','تاریخ انتشار: '+dateText));
